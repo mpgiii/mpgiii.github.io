@@ -184,6 +184,67 @@
 		clear: function () { out.textContent = ''; }
 	};
 
+	var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	// easter eggs: runnable, but left out of help and tab completion
+	var HIDDEN = {
+		sudo: function (args) {
+			if (args.join(' ').toLowerCase() === 'make me a sandwich') return line('Okay.');
+			line('mpgiii is not in the sudoers file. This incident will be reported.', 'err');
+		},
+		make: function (args) {
+			if (args.join(' ').toLowerCase() === 'me a sandwich') return line('What? Make it yourself.');
+			line('make: *** No targets specified and no makefile found.  Stop.', 'err');
+		},
+		rm: function (args) {
+			var flags = args.filter(function (a) { return a[0] === '-'; }).join('');
+			var target = args.filter(function (a) { return a[0] !== '-'; })[0];
+			if (!target) return line('rm: missing operand', 'err');
+			if (/r/.test(flags) && /f/.test(flags) && /^(\/|~|\/\*|\*)$/.test(target)) return meltdown();
+			line('rm: ' + target + ': Permission denied', 'err');
+		},
+		vim: function () {
+			line('how do I exit this', 'dim');
+			line("(hint: you're already out. try ':q' anyway)", 'dim');
+		},
+		':q': function () { line('finally, freedom.'); },
+		exit: function () { line('there is no escape.', 'err'); },
+		hello: function () { line("hey! try 'help' to look around."); },
+		coffee: function () { line('418 I\'m a teapot', 'err'); },
+		ping: function () { line('pong'); }
+	};
+	HIDDEN.vi = HIDDEN.nano = HIDDEN.vim;
+	HIDDEN.logout = HIDDEN.exit;
+	HIDDEN.hi = HIDDEN.hey = HIDDEN.hello;
+
+	function meltdown() {
+		var victims = [
+			'/home/mpgiii/stewart.txt', '/home/mpgiii/music.txt', '/home/mpgiii/about.txt',
+			'/images/stewart.webp', '/images/nintendo.webp', '/images/portrait.webp',
+			'/assets/js/terminal.js', '/assets/css/site.css',
+			'/resume.pdf', '/proof.html', '/404.html', '/index.html'
+		];
+		function done() {
+			line('');
+			line("just kidding. nothing was deleted. please don't do that on a real computer.");
+			input.disabled = false;
+			input.focus();
+		}
+		if (reduceMotion) return done();
+		input.disabled = true;
+		var i = 0;
+		(function next() {
+			if (i < victims.length) {
+				line("removed '" + victims[i++] + "'", 'err');
+				form.scrollIntoView({ block: 'nearest' });
+				setTimeout(next, 90);
+			} else {
+				line("removed directory '/'", 'err');
+				setTimeout(done, 900);
+			}
+		})();
+	}
+
 	var hist = [];
 	var pos = 0;
 
@@ -194,9 +255,62 @@
 		hist.push(cmd);
 		var parts = cmd.split(/\s+/);
 		var name = parts[0].toLowerCase();
-		var fn = Object.prototype.hasOwnProperty.call(COMMANDS, name) && COMMANDS[name];
+		var has = Object.prototype.hasOwnProperty;
+		var fn = (has.call(COMMANDS, name) && COMMANDS[name]) || (has.call(HIDDEN, name) && HIDDEN[name]);
 		if (fn) fn(parts.slice(1));
 		else line('bash: ' + parts[0] + ": command not found. try 'help'", 'err');
+	}
+
+	// konami code: a pixel-art Stewart strolls across the screen
+	var KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+	var kpos = 0;
+	document.addEventListener('keydown', function (e) {
+		var t = e.target;
+		if (t !== input && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+		var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+		if (k === KONAMI[kpos]) kpos++;
+		else if (!(k === 'ArrowUp' && kpos === 2)) kpos = k === KONAMI[0] ? 1 : 0;
+		if (kpos === KONAMI.length) {
+			kpos = 0;
+			stroll();
+		}
+	});
+
+	function stroll() {
+		if (document.querySelector('.stewart')) return;
+		var body = [
+			'...........#..#.',
+			'#..........####.',
+			'#..........##y#.',
+			'.#.........#####',
+			'.##############.',
+			'..############..',
+			'..############..'
+		];
+		var legs = ['..##.##....##.##', '...##.##..##.##.'];
+		var px = 5;
+		function rects(rows, y0) {
+			var s = '';
+			rows.forEach(function (row, y) {
+				for (var x = 0; x < row.length; x++) {
+					if (row[x] === '#') s += '<rect x="' + x * px + '" y="' + (y0 + y) * px + '" width="' + px + '" height="' + px + '"/>';
+					if (row[x] === 'y') s += '<rect x="' + x * px + '" y="' + (y0 + y) * px + '" width="' + px + '" height="' + px + '" fill="#e3b341"/>';
+				}
+			});
+			return s;
+		}
+		var cat = document.createElement('div');
+		cat.className = 'stewart';
+		cat.setAttribute('aria-hidden', 'true');
+		cat.innerHTML = '<svg width="' + 16 * px + '" height="' + 8 * px + '" shape-rendering="crispEdges" fill="#05070a">' +
+			rects(body, 0) +
+			'<g class="f1">' + rects([legs[0]], 7) + '</g>' +
+			'<g class="f2">' + rects([legs[1]], 7) + '</g>' +
+			'</svg><span>stewart</span>';
+		document.body.appendChild(cat);
+		cat.addEventListener('animationend', function (e) {
+			if (e.target === cat) cat.remove();
+		});
 	}
 
 	form.addEventListener('submit', function (e) {

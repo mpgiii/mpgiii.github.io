@@ -385,7 +385,7 @@
 		}
 		function next() {
 			if (i === lines.length) {
-				timer = setTimeout(finish, 250);
+				timer = setTimeout(finish, 700);
 				return;
 			}
 			var p = document.createElement('p');
@@ -398,7 +398,7 @@
 			p.appendChild(document.createTextNode(lines[i][1]));
 			screen.appendChild(p);
 			i++;
-			timer = setTimeout(next, 110);
+			timer = setTimeout(next, 350);
 		}
 		['keydown', 'pointerdown'].forEach(function (ev) { window.addEventListener(ev, finish, true); });
 		next();

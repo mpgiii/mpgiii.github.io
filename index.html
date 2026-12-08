@@ -19,7 +19,7 @@
 			try {
 				if (!location.hash && !localStorage.getItem('booted') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 					document.documentElement.classList.add('boot');
-					setTimeout(function () { document.documentElement.classList.remove('boot'); }, 3000);
+					setTimeout(function () { document.documentElement.classList.remove('boot'); }, 6000);
 				}
 			} catch (e) {}
 		</script>

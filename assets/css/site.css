@@ -143,6 +143,9 @@ p { margin: 0 0 1rem; }
 	cursor: pointer;
 }
 .btn:hover { color: var(--bg); background: var(--yellow); }
+.btn.alt { color: var(--green); background: none; box-shadow: inset 0 0 0 1px var(--green); }
+.btn.alt:hover { color: var(--bg); background: var(--yellow); box-shadow: none; }
+.spotify { display: block; width: 100%; max-width: 30rem; border: 0; border-radius: 12px; }
 
 form { display: grid; gap: 0.35rem; }
 label { color: var(--green); margin-top: 0.5rem; }

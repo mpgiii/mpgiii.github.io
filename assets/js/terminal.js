@@ -1,5 +1,6 @@
 (function () {
 	boot();
+	spotifyPlayer();
 
 	var last = document.querySelector('.last');
 	if (!last) return;
@@ -402,5 +403,27 @@
 		}
 		['keydown', 'pointerdown'].forEach(function (ev) { window.addEventListener(ev, finish, true); });
 		next();
+	}
+
+	// click-to-load Spotify embed, so nothing from Spotify loads until asked for
+	function spotifyPlayer() {
+		var play = document.querySelector('#music .btn');
+		if (!play) return;
+		var btn = document.createElement('button');
+		btn.type = 'button';
+		btn.className = 'btn alt';
+		btn.textContent = 'listen here';
+		play.after(' ', btn);
+		btn.addEventListener('click', function () {
+			var frame = document.createElement('iframe');
+			frame.className = 'spotify';
+			frame.title = 'Georgariou on Spotify';
+			frame.src = 'https://open.spotify.com/embed/artist/27xZo1hfodFMSowIWRdgxH?theme=0';
+			frame.height = '352';
+			frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+			frame.loading = 'lazy';
+			play.parentNode.after(frame);
+			btn.remove();
+		});
 	}
 })();

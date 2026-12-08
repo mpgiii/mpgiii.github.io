@@ -1,4 +1,6 @@
 (function () {
+	boot();
+
 	var last = document.querySelector('.last');
 	if (!last) return;
 
@@ -353,4 +355,52 @@
 			COMMANDS.clear();
 		}
 	});
+
+	// first-visit boot sequence; index.html's <head> adds .boot when it should run
+	function boot() {
+		var root = document.documentElement;
+		if (!root.classList.contains('boot')) return;
+		try { localStorage.setItem('booted', '1'); } catch (e) {}
+
+		var screen = document.createElement('div');
+		screen.className = 'bootscreen';
+		screen.setAttribute('aria-hidden', 'true');
+		document.body.appendChild(screen);
+
+		var lines = [
+			['', 'booting georgariou.com...'],
+			['ok', 'Mounted /home/mpgiii'],
+			['ok', 'Loaded about.txt'],
+			['ok', 'Started music.service'],
+			['ok', 'Fed stewart'],
+			['ok', 'Reached target website']
+		];
+		var i = 0;
+		var timer;
+		function finish() {
+			clearTimeout(timer);
+			['keydown', 'pointerdown'].forEach(function (ev) { window.removeEventListener(ev, finish, true); });
+			screen.remove();
+			root.classList.remove('boot');
+		}
+		function next() {
+			if (i === lines.length) {
+				timer = setTimeout(finish, 250);
+				return;
+			}
+			var p = document.createElement('p');
+			if (lines[i][0] === 'ok') {
+				var ok = document.createElement('span');
+				ok.className = 'ok';
+				ok.textContent = '[  OK  ] ';
+				p.appendChild(ok);
+			}
+			p.appendChild(document.createTextNode(lines[i][1]));
+			screen.appendChild(p);
+			i++;
+			timer = setTimeout(next, 110);
+		}
+		['keydown', 'pointerdown'].forEach(function (ev) { window.addEventListener(ev, finish, true); });
+		next();
+	}
 })();

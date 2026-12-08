@@ -164,6 +164,13 @@ form .btn { justify-self: start; margin-top: 0.75rem; }
 .foot { max-width: var(--w); margin: 0 auto; padding: 1.5rem 1rem 2.5rem; text-align: center; color: var(--dim); font-size: 0.85rem; }
 .foot p { margin: 0; }
 
+/* first-visit boot sequence */
+
+html.boot body > :not(.bootscreen) { visibility: hidden; }
+.bootscreen { position: fixed; inset: 0; z-index: 30; padding: 2rem clamp(1rem, 4vw, 2.5rem); background: var(--bg); }
+.bootscreen p { margin: 0; white-space: pre; }
+.bootscreen .ok { color: var(--green); }
+
 /* konami code easter egg */
 
 .stewart {

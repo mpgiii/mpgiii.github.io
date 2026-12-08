@@ -123,7 +123,7 @@
 		},
 		cat: function (args) {
 			var f = args[0];
-			if (!f) return line('cat: missing file operand', 'err');
+			if (!f) return line('stewart');
 			if (!(f in FILES)) return line('cat: ' + f + ': No such file or directory', 'err');
 			if (f === 'resume.pdf') return line("cat: resume.pdf: binary file. try 'open resume.pdf'", 'err');
 			if (f === 'stewart.txt') return COMMANDS.stewart();

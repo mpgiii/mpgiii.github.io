@@ -88,6 +88,9 @@ p { margin: 0 0 1rem; }
 .role { margin-top: 0.25rem; font-size: 1.1rem; }
 .hl { color: var(--yellow); }
 .dim { color: var(--dim); }
+.err { color: var(--red); }
+.cmd, .err { overflow-wrap: anywhere; }
+.photo.pixel { max-width: 297px; margin: 1.5rem 0; }
 .sub { color: var(--dim); font-weight: 400; margin-bottom: 0.5rem; }
 
 /* layout */

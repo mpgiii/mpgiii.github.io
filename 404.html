@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>404: No such file or directory</title>
+		<meta name="robots" content="noindex" />
+		<link rel="stylesheet" href="/assets/css/site.css" />
+
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+		<meta name="theme-color" content="#0b0f14" />
+	</head>
+	<body>
+		<header class="titlebar">
+			<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+			<span class="title">mpgiii@georgariou: ~</span>
+			<nav aria-label="Site">
+				<ul>
+					<li><a href="/">home</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<main class="term">
+			<section>
+				<h2 class="cmd"><span class="ps1" aria-hidden="true">mpgiii@georgariou:~$</span> cd <span id="path">that-page</span></h2>
+				<h1>404</h1>
+				<p class="err">bash: cd: <span id="path-err">that-page</span>: No such file or directory</p>
+				<figure class="photo pixel">
+					<img src="/images/i-am-error.webp" width="297" height="278" alt="Screenshot from Zelda II: The Adventure of Link. A townsperson tells Link: I AM ERROR." />
+					<figcaption>i-am-error.webp</figcaption>
+				</figure>
+				<p><a class="btn" href="/">cd ~</a></p>
+			</section>
+
+			<p class="cmd last"><span class="ps1" aria-hidden="true">mpgiii@georgariou:~$</span> <span class="cursor" aria-hidden="true"></span></p>
+		</main>
+
+		<footer class="foot">
+			<p>&copy; Georgariou</p>
+		</footer>
+
+		<script>
+			var p = location.pathname;
+			try { p = decodeURIComponent(p); } catch (e) {}
+			document.getElementById('path').textContent = p;
+			document.getElementById('path-err').textContent = p;
+		</script>
+	</body>
+</html>
